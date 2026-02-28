@@ -1,53 +1,39 @@
-/**
- * Below are the colors that are used in the app. The colors are defined in the light and dark mode.
- * There are many other ways to style your app. For example, [Nativewind](https://www.nativewind.dev/), [Tamagui](https://tamagui.dev/), [unistyles](https://reactnativeunistyles.vercel.app), etc.
- */
+// src/constants/theme.ts
+import Colors from './colors';
+import { FONT_SIZE, FONT_WEIGHT, ICON_SIZE } from './typography'; // ← Import
 
-import { Platform } from 'react-native';
+export const SPACING = {
+  xs: 15,  // Espacement INTERNE (padding) des petits éléments comme les badges
+  sm: 5,   // Espacement INTERNE (padding) des éléments standards (boutons, items)
+  md: 20,  // Espacement INTERNE (padding) des conteneurs (cartes, sections)
+  lg: 24,  // Espacement EXTERNE (margin) entre les grandes sections
+  xl: 15,  // Espacement EXTERNE (margin) par rapport aux bords de l'écran
+  iconTextGap: 25,  // Espace ENTRE l'icône et le texte (marginLeft du texte)
+};
 
-const tintColorLight = '#0a7ea4';
-const tintColorDark = '#fff';
+export const BORDER_RADIUS = {
+  sm: 4,   // Coins arrondis des petits éléments (badges)
+  md: 8,   // Coins arrondis des éléments standards (DrawerItem, boutons)
+  lg: 12,  // Coins arrondis des grandes cartes
+  xl: 16,  // Coins arrondis des champs de texte
+  round: 999, // Coins parfaitement ronds (avatars, points)
+};
 
-export const Colors = {
-  light: {
-    text: '#11181C',
-    background: '#fff',
-    tint: tintColorLight,
-    icon: '#687076',
-    tabIconDefault: '#687076',
-    tabIconSelected: tintColorLight,
+export const SHADOWS = {
+  small: { // Ombre des éléments normaux (DrawerItem inactif)
+    elevation: 2,
+    shadowColor: Colors.black,
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.1,
+    shadowRadius: 4,
   },
-  dark: {
-    text: '#ECEDEE',
-    background: '#151718',
-    tint: tintColorDark,
-    icon: '#9BA1A6',
-    tabIconDefault: '#9BA1A6',
-    tabIconSelected: tintColorDark,
+  medium: { // Ombre des éléments actifs (DrawerItem actif)
+    elevation: 4,
+    shadowColor: Colors.black,
+    shadowOffset: { width: 0, height: 4 },
+    shadowOpacity: 0.15,
+    shadowRadius: 6,
   },
 };
 
-export const Fonts = Platform.select({
-  ios: {
-    /** iOS `UIFontDescriptorSystemDesignDefault` */
-    sans: 'system-ui',
-    /** iOS `UIFontDescriptorSystemDesignSerif` */
-    serif: 'ui-serif',
-    /** iOS `UIFontDescriptorSystemDesignRounded` */
-    rounded: 'ui-rounded',
-    /** iOS `UIFontDescriptorSystemDesignMonospaced` */
-    mono: 'ui-monospace',
-  },
-  default: {
-    sans: 'normal',
-    serif: 'serif',
-    rounded: 'normal',
-    mono: 'monospace',
-  },
-  web: {
-    sans: "system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif",
-    serif: "Georgia, 'Times New Roman', serif",
-    rounded: "'SF Pro Rounded', 'Hiragino Maru Gothic ProN', Meiryo, 'MS PGothic', sans-serif",
-    mono: "SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace",
-  },
-});
+export { FONT_SIZE, FONT_WEIGHT, ICON_SIZE };
